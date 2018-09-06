@@ -1,6 +1,6 @@
 [[Home|Home]]
 - [[pyBART|pyBART]]
-    -  [[Purpose][pyBART#purpose]]
+    -  [[pyBART#purpose][Purpose]]
     -  [[#building-pybart][Building pyBART]]
       -  [[#requirements][Requirements]]
       -  [[#simple-build][Simple build]]
