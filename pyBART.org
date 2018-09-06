@@ -1,6 +1,17 @@
 * pyBART 
 
-=pyBART= is a native Python module that seamlessly integrates BART with Python.
+** Table of content
+:PROPERTIES:
+:TOC: this
+:END:
+    -  [[#purpose][Purpose]]
+    -  [[#building-pybart][Building pyBART]]
+      -  [[#requirements][Requirements]]
+      -  [[#simple-build][Simple build]]
+      -  [[#non-standard-python-installation-location][Non-standard Python installation location]]
+      -  [[#numpy-c-api-location][NumPy C API location]]
+      -  [[#static-python-library-linking][Static Python library linking]]
+
 
 ** Purpose
 
