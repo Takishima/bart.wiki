@@ -2,7 +2,7 @@
 
 ** Table of content
 :PROPERTIES:
-:TOC: this
+:TOC: siblings
 :END:
     -  [[#purpose][Purpose]]
     -  [[#building-pybart][Building pyBART]]
@@ -11,7 +11,6 @@
       -  [[#non-standard-python-installation-location][Non-standard Python installation location]]
       -  [[#numpy-c-api-location][NumPy C API location]]
       -  [[#static-python-library-linking][Static Python library linking]]
-
 
 ** Purpose
 
@@ -24,6 +23,8 @@ The main purpose behind the development of =pyBART= is to facilitate the use of 
 The minimum requirements for compiling and using =pyBART= are:
 - Python 2.7 or 3.x installation
 - NumPy (including its development headers which should be installed by default)
+
+Note that CMake will always prefer Python 3 over Python 2 when looking for the executable and the development headers. If you want to force choosing one over the other, you might want to have a look at the =Python_ROOT_DIR= variable. This is described in more details in Section [[Non-standard Python installation location]].
 
 *** Simple build
 
@@ -64,3 +65,7 @@ By specifying the =Python_USE_STATIC_LIBS= CMake variable, users can control wha
 - If not defined, search for shared libraries and static libraries in that order.
 - If set to =TRUE=, search *only* for static libraries
 - If set to =FALSE=, search *only* for shared libraries
+
+# Local Variables:
+# before-save-hook: org-make-toc
+# End:
