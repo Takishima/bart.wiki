@@ -1,0 +1,55 @@
+* pyBART 
+
+=pyBART= is a native Python module that seamlessly integrates BART with Python.
+
+** Purpose
+
+The main purpose behind the development of =pyBART= is to facilitate the use of BART from Python by embedding BART into a single shared library that can be imported as any other Python module. In addition, transferring data from and to Python is facilitated through a dedicated API that supports complex NumPy arrays.
+
+** Building pyBART
+
+*** Requirements
+
+The minimum requirements for compiling and using =pyBART= are:
+- Python 2.7 or 3.x installation
+- NumPy (including its development headers which should be installed by default)
+
+*** Simple build
+
+Building =pyBART= is currently only supported using the CMake build system. A minimalistic CMake invocation in order to build =pyBART= would look like this:
+#+BEGIN_SRC sh
+cmake -DBART_CREATE_PYTHON_MODULE=ON /path/to/BART/source
+#+END_SRC
+
+As shown above, the building of the =pyBART= Python module is mainly controlled by the =BART_CREATE_PYTHON_MODULE= option (=FALSE= by default). In addition, the =BART_FPIC= and =BART_ENABLE_MEM_CFL= options need to be turned on. However, if those are not specified, they will automatically be set by CMake during the configuration steps. Therefore, a more complete CMake invocation would look like this:
+#+BEGIN_SRC sh
+cmake -DBART_CREATE_PYTHON_MODULE=ON -DBART_FPIC=ON -DBART_ENABLE_MEM_CFL=ON /path/to/BART/source
+#+END_SRC
+
+*** Non-standard Python installation location
+
+If you have a Python installation in a non-standard location, you might want to tell CMake about it by using the =Python_ROOT_DIR=.
+
+For example, if you have a local installation of =miniconda= located at =/home/user/miniconda3=, you can tell CMake to use that Python installation by issuing
+#+BEGIN_SRC sh
+cmake -DBART_CREATE_PYTHON_MODULE=ON -DPython_ROOT_DIR="/home/user/miniconda3" /path/to/BART/source
+#+END_SRC
+
+*** NumPy C API location
+
+Generally, the CMake build system should find a suitable Python installation automatically and provided that you have NumPy installed should also be able to find the path to the NumPy C API headers. However, if that detection should fail, you can specify the =PYBART_NUMPY_ROOT= either as an environment variable:
+#+BEGIN_SRC sh
+PYBART_NUMPY_ROOT=/some/path cmake -DBART_CREATE_PYTHON_MODULE=ON /path/to/BART/source
+#+END_SRC
+or as a CMake variable:
+#+BEGIN_SRC sh
+cmake -DBART_CREATE_PYTHON_MODULE=ON -DPYBART_NUMPY_ROOT=/some/path /path/to/BART/source
+#+END_SRC
+in order to help CMake set the correct include directories when compiling =pyBART=.
+
+*** Static Python library linking
+
+By specifying the =Python_USE_STATIC_LIBS= CMake variable, users can control what kind of Python library will be used when linking =pyBART=:
+- If not defined, search for shared libraries and static libraries in that order.
+- If set to =TRUE=, search *only* for static libraries
+- If set to =FALSE=, search *only* for shared libraries
