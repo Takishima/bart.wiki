@@ -8,7 +8,7 @@
     -  [[#building-pybart][Building pyBART]]
       -  [[#requirements][Requirements]]
       -  [[#simple-build][Simple build]]
-      -  [[#non-standard-python-installation-location][Non-standard Python installation location]]
+      -  [[#non-standard-python-installation-locations][Non-standard Python installation locations]]
       -  [[#numpy-c-api-location][NumPy C API location]]
       -  [[#static-python-library-linking][Static Python library linking]]
 
@@ -24,7 +24,7 @@ The minimum requirements for compiling and using =pyBART= are:
 - Python 2.7 or 3.x installation
 - NumPy (including its development headers which should be installed by default)
 
-Note that CMake will always prefer Python 3 over Python 2 when looking for the executable and the development headers. If you want to force choosing one over the other, you might want to have a look at the =Python_ROOT_DIR= variable. This is described in more details in Section [[Non-standard Python installation location]].
+Note that CMake will always prefer Python 3 over Python 2 when looking for the executable and the development headers. If you want to force choosing one over the other, you might want to have a look at the =Python_ROOT_DIR= variable. This is described in more details in Section [[#non-standard-python-installation-locations][Non-standard Python installation locations]].
 
 *** Simple build
 
@@ -38,7 +38,7 @@ As shown above, the building of the =pyBART= Python module is mainly controlled 
 cmake -DBART_CREATE_PYTHON_MODULE=ON -DBART_FPIC=ON -DBART_ENABLE_MEM_CFL=ON /path/to/BART/source
 #+END_SRC
 
-*** Non-standard Python installation location
+*** Non-standard Python installation locations
 
 If you have a Python installation in a non-standard location, you might want to tell CMake about it by using the =Python_ROOT_DIR=.
 
