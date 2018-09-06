@@ -62,7 +62,7 @@ in order to help CMake set the correct include directories when compiling =pyBAR
 *** Static Python library linking
 
 By specifying the =Python_USE_STATIC_LIBS= CMake variable, users can control what kind of Python library will be used when linking =pyBART=:
-- If not defined, search for shared libraries and static libraries in that order.
+- If not defined (default), search for shared libraries and static libraries in that order.
 - If set to =TRUE=, search *only* for static libraries
 - If set to =FALSE=, search *only* for shared libraries
 
