@@ -4,7 +4,7 @@
     -  [[pyBART#building-pybart][Building pyBART]]
       -  [[pyBART#requirements][Requirements]]
       -  [[pyBART#simple-build][Simple build]]
-      -  [[pyBART#non-standard-python-installation-location][Non-standard Python installation location]]
+      -  [[pyBART#non-standard-python-installation-locations][Non-standard Python installation location]]
       -  [[pyBART#numpy-c-api-location][NumPy C API location]]
       -  [[pyBART#static-python-library-linking][Static Python library linking]]
 
