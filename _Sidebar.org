@@ -1,10 +1,29 @@
+#+OPTIONS: ':nil *:t -:t ::t <:t H:3 \n:nil ^:{} arch:headline
+#+OPTIONS: author:nil broken-links:t c:nil creator:nil
+#+OPTIONS: d:(not "LOGBOOK") date:t e:t email:nil f:t inline:t num:t
+#+OPTIONS: p:nil pri:nil prop:nil stat:t tags:t tasks:t tex:t
+#+OPTIONS: timestamp:t title:t toc:t todo:t |:t
+#+TITLE: _Sidebar
+#+DATE: <2018-09-12 Wed>
+#+AUTHOR: Damien Nguyen
+#+EMAIL: damien.nguyen@alumni.epfl.ch
+#+LANGUAGE: en
+#+SELECT_TAGS: export
+#+EXCLUDE_TAGS: noexport
+#+CREATOR: Emacs 26.1 (Org mode 9.1.5)
+
 [[Home|Home]]
 - [[pyBART|pyBART]]
     -  [[pyBART#purpose][Purpose]]
+    -  [[pyBART#using-pybart][Using pyBART]]
+      # -  [[pyBART#use-requirements][Requirements]]
+      # -  [[pyBART#transfering-data-from-python-to-pybart][Transfering data from Python to pyBART]]
+      # -  [[pyBART#calling-bart-commands-with-pybart][Calling BART commands with pyBART]]
+      # -  [[pyBART#transferring-data-from-pybart-to-python][Transferring data from pyBART to Python]]
     -  [[pyBART#building-pybart][Building pyBART]]
-      -  [[pyBART#requirements][Requirements]]
-      -  [[pyBART#simple-build][Simple build]]
-      -  [[pyBART#non-standard-python-installation-locations][Non-standard Python installation locations]]
-      -  [[pyBART#numpy-c-api-location][NumPy C API location]]
-      -  [[pyBART#static-python-library-linking][Static Python library linking]]
+      # -  [[pyBART#build-requirements][Requirements]]
+      # -  [[pyBART#simple-build][Simple build]]
+      # -  [[pyBART#non-standard-python-installation-locations][Non-standard Python installation locations]]
+      # -  [[pyBART#numpy-c-api-location][NumPy C API location]]
+      # -  [[pyBART#static-python-library-linking][Static Python library linking]]
 
