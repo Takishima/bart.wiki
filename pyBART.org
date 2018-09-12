@@ -1,32 +1,214 @@
-* pyBART 
+#+OPTIONS: ':nil *:t -:t ::t <:t H:3 \n:nil ^:nil arch:headline author:nil
+#+OPTIONS: broken-links:t c:nil creator:nil d:(not "LOGBOOK") date:nil e:t
+#+OPTIONS: email:nil f:t inline:t num:nil p:nil pri:nil prop:nil stat:t tags:t
+#+OPTIONS: tasks:t tex:t timestamp:t title:nil toc:t todo:t |:t
 
-** Table of content
-:PROPERTIES:
-:TOC: siblings
-:END:
-    -  [[#purpose][Purpose]]
-    -  [[#building-pybart][Building pyBART]]
-      -  [[#requirements][Requirements]]
-      -  [[#simple-build][Simple build]]
-      -  [[#non-standard-python-installation-locations][Non-standard Python installation locations]]
-      -  [[#numpy-c-api-location][NumPy C API location]]
-      -  [[#static-python-library-linking][Static Python library linking]]
+* Table of content
+  :PROPERTIES:
+  :TOC:      all
+  :END:
+  -  [[#table-of-content][Table of content]]
+  -  [[#purpose][Purpose]]
+  -  [[#using-pybart][Using pyBART]]
+    -  [[#use-requirements][Use requirements]]
+    -  [[#transfering-data-from-python-to-pybart][Transfering data from Python to pyBART]]
+    -  [[#calling-bart-commands-with-pybart][Calling BART commands with pyBART]]
+    -  [[#transferring-data-from-pybart-to-python][Transferring data from pyBART to Python]]
+  -  [[#building-pybart][Building pyBART]]
+    -  [[#build-requirements][Build requirements]]
+    -  [[#simple-build][Simple build]]
+    -  [[#non-standard-python-installation-locations][Non-standard Python installation locations]]
+    -  [[#numpy-c-api-location][NumPy C API location]]
+    -  [[#static-python-library-linking][Static Python library linking]]
 
-** Purpose
+* Purpose
 
 The main purpose behind the development of =pyBART= is to facilitate the use of BART from Python by embedding BART into a single shared library that can be imported as any other Python module. In addition, transferring data from and to Python is facilitated through a dedicated API that supports complex NumPy arrays.
 
-** Building pyBART
+* Using pyBART
 
-*** Requirements
+** Use requirements
 
-The minimum requirements for compiling and using =pyBART= are:
-- Python 2.7 or 3.x installation
-- NumPy (including its development headers which should be installed by default)
+The minimum requirements for the usage of =pyBART= are:
+- Python 2.7 or 3.x
+- NumPy >= 1.7
 
-Note that CMake will always prefer Python 3 over Python 2 when looking for the executable and the development headers. If you want to force choosing one over the other, you might want to have a look at the =Python_ROOT_DIR= variable. This is described in more details in Section [[#non-standard-python-installation-locations][Non-standard Python installation locations]].
+** Transfering data from Python to pyBART
 
-*** Simple build
+In order to make data from Python available to BART commands called via pyBART, you need to register the data as an /in-memory/ CFL file. Please be careful and ensure that the lifetime of the Python object outlives any usage that may be made of the data by pyBART as it will otherwise lead to undefined behaviour. This is done using the =pyBART.register_memory= function:
+#+BEGIN_SRC python
+import numpy as np
+import pyBART
+
+data = np.random.randn(3, 3, 1, 8).astype(np.complex64)
+pyBART.register_memory("phantom_data", data)
+#+END_SRC
+Also note that no copy of data occurs during the above function call; only the pointer to the underlying data is stored by pyBART.
+
+The signature of the =pyBART.register_memory()= function is described below:
+#+BEGIN_EXAMPLE
+pyBART.register_memory(name, data)
+
+Register some NumPy data for later use with pyBART
+
+Parameters
+----------
+name : str
+    Name of in-memory CFL file
+data : numpy.ndarray (with dtype=numpy.complex64)
+    Data to transfer to pyBART
+
+Returns
+-------
+None
+
+Raises
+------
+TypeError
+    Raised when:
+      - `data` is not of type numpy.ndarray
+      - `data` is not an array of complex floats (dtype = numpy.complex64)
+        In that case, use a.asstype(numpy.complex64)
+
+RuntimeError
+    Raised if `name` is empty or if getting the data from NumPy fails
+
+Examples
+--------
+>>> a = numpy.array([ [0,1,2], [3,4,5] ])
+>>> pyBART.register_memory("test.mem", a.astype(numpy.complex64))
+#+END_EXAMPLE
+
+** Calling BART commands with pyBART
+
+Calling a BART command from pyBART is easy: simply call the =pyBART.bart()= function with the command line as unique argument:
+#+BEGIN_SRC python
+import pyBART
+
+pyBART.bart('phantom -x64 output')
+#+END_SRC
+
+The signature of the =bart()= function is described below:
+#+BEGIN_EXAMPLE
+pyBART.bart(command_line)
+
+Register some NumPy data for later use with pyBART
+
+Parameters
+----------
+command_line : str
+    BART command line to execute
+
+Returns
+-------
+result : string or int
+    Output of command or return value of the BART main function
+    The list of functions outputting strings is listed below:
+      - bitmask
+      - estdelay
+      - estdims
+      - estshift
+      - estvar
+      - nrmse
+      - sdot
+      - show
+      - version
+      
+Examples
+--------
+>>> pyBART.bart('phantom -x 64 output')
+#+END_EXAMPLE
+
+Or using the short hand
+#+BEGIN_SRC python
+pyBART.phantom('-x 64 output')
+#+END_SRC
+
+** Transferring data from pyBART to Python
+
+Getting data from CFL files using pyBART is done using the =pyBART.load_cfl()= function:
+#+BEGIN_SRC python
+import numpy as np
+import pyBART
+
+output = pyBART.load_cfl('output')
+#+END_SRC
+This function will always return a /copy/ of the data in the form of a =numpy.ndarray=.
+
+The signature of the =pyBART.load_cfl()= function is as follows:
+#+BEGIN_EXAMPLE
+pyBART.load_cfl(name)
+
+Load some CFL file and return a copy of the data.
+
+Parameters
+----------
+name : str
+    Name of CFL file (see Note below)
+
+Returns
+-------
+out : numpy.ndarray
+    Data contained in the CFL file
+
+
+Note
+----
+If pyBART is compiled with -DMEMONLY_CFL (CMake option: BART_MEMONLY_CFL)
+only in-memory CFL files can be read using this function.
+
+Raises
+------
+RuntimeError
+    Raised if the file does not exist or an error occurs while reading it.
+      
+Examples
+--------
+>>> a = numpy.array([ [0,1,2], [3,4,5] ])
+>>> pyBART.register_memory('test.mem', a.astype(numpy.complex64))
+>>> b = pyBART.load_cfl('test.mem')
+#+END_EXAMPLE
+
+** Cleaning up pyBART
+
+After you are finished calling BART commands using using pyBART, depending on your compilation settings, some data may have been allocated in memory. Calling =pyBART.unregister_all_memory()= will clears =pyBART='s internal memory database and any data associated with it, except memory that was registered using =pyBART.register_memory()= since those memory locations belong to Python objects external to =pyBART=.
+
+#+BEGIN_SRC python
+import numpy as np
+import pyBART
+
+pyBART.phantom('-x64 output.mem')
+output = pyBART.load_cfl('output.mem')
+pyBART.unregister_all_memory()
+# output can still be used since it is a copy of the data
+#+END_SRC
+
+This function has the following signature:
+#+BEGIN_EXAMPLE
+pyBART.unregister_all_memory()
+
+Cleanup pyBART's internal memory database
+
+Parameters
+----------
+None
+
+Returns
+-------
+None
+#+END_EXAMPLE
+
+* Building pyBART
+
+** Build requirements
+
+ The minimum requirements for compiling and using =pyBART= are:
+ - Python 2.7 or 3.x installation with developper headers and libraries
+ - NumPy >= 1.7 (including its development headers which should be installed by default)
+
+ Note that CMake will always prefer Python 3 over Python 2 when looking for the executable and the development headers. If you want to force choosing one over the other, you might want to have a look at the =Python_ROOT_DIR= variable. This is described in more details in Section [[#non-standard-python-installation-locations][Non-standard Python installation locations]].
+
+** Simple build
 
 Building =pyBART= is currently only supported using the CMake build system. A minimalistic CMake invocation in order to build =pyBART= would look like this:
 #+BEGIN_SRC sh
@@ -38,7 +220,7 @@ As shown above, the building of the =pyBART= Python module is mainly controlled 
 cmake -DBART_CREATE_PYTHON_MODULE=ON -DBART_FPIC=ON -DBART_ENABLE_MEM_CFL=ON /path/to/BART/source
 #+END_SRC
 
-*** Non-standard Python installation locations
+** Non-standard Python installation locations
 
 If you have a Python installation in a non-standard location, you might want to tell CMake about it by using the =Python_ROOT_DIR=.
 
@@ -47,7 +229,9 @@ For example, if you have a local installation of =miniconda= located at =/home/u
 cmake -DBART_CREATE_PYTHON_MODULE=ON -DPython_ROOT_DIR="/home/user/miniconda3" /path/to/BART/source
 #+END_SRC
 
-*** NumPy C API location
+Additionally, you may force CMake to only consider Python 2.7 by setting the =BART_PYTHON_FORCE_27= CMake variable.
+
+** NumPy C API location
 
 Generally, the CMake build system should find a suitable Python installation automatically and provided that you have NumPy installed should also be able to find the path to the NumPy C API headers. However, if that detection should fail, you can specify the =PYBART_NUMPY_ROOT= either as an environment variable:
 #+BEGIN_SRC sh
@@ -59,7 +243,7 @@ cmake -DBART_CREATE_PYTHON_MODULE=ON -DPYBART_NUMPY_ROOT=/some/path /path/to/BAR
 #+END_SRC
 in order to help CMake set the correct include directories when compiling =pyBART=.
 
-*** Static Python library linking
+** Static Python library linking
 
 By specifying the =Python_USE_STATIC_LIBS= CMake variable, users can control what kind of Python library will be used when linking =pyBART=:
 - If not defined (default), search for shared libraries and static libraries in that order.
