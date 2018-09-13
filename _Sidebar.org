@@ -3,14 +3,6 @@
 #+OPTIONS: d:(not "LOGBOOK") date:t e:t email:nil f:t inline:t num:t
 #+OPTIONS: p:nil pri:nil prop:nil stat:t tags:t tasks:t tex:t
 #+OPTIONS: timestamp:t title:t toc:t todo:t |:t
-#+TITLE: _Sidebar
-#+DATE: <2018-09-12 Wed>
-#+AUTHOR: Damien Nguyen
-#+EMAIL: damien.nguyen@alumni.epfl.ch
-#+LANGUAGE: en
-#+SELECT_TAGS: export
-#+EXCLUDE_TAGS: noexport
-#+CREATOR: Emacs 26.1 (Org mode 9.1.5)
 
 [[Home|Home]]
 - [[pyBART|pyBART]]
