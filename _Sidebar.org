@@ -5,10 +5,10 @@
 #+OPTIONS: timestamp:t title:t toc:t todo:t |:t
 
 [[Home|Home]]
-- [[Building BART with CMake|Building BART with CMake]]
-  - [[Building-BART-with-CMake#quick-build-guide][Quick build guide]]
-  - [[Building-BART-with-CMake#building-bart-with-cmake][Building BART with CMake]]
-  - [[Building-BART-with-CMake#cmake-build-options][CMake build options]]
+- [[BART and CMake|BART and CMake]]
+  - [[BART-and-CMake#quick-build-guide][Quick build guide]]
+  - [[BART-and-CMake#building-bart-with-cmake][Building BART with CMake]]
+  - [[BART-and-CMake#cmake-build-options][CMake build options]]
 - [[pyBART|pyBART]]
   - [[pyBART#purpose][Purpose]]
   - [[pyBART#using-pybart][Using pyBART]]
