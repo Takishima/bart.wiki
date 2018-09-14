@@ -100,8 +100,10 @@ Upon running for the first time, CMake will attempt to automatically find a comp
 - ATLAS :: Automatically Tuned Linear Algebra Software
 - LAPACKE :: C Interface to LAPACK (with cblas)
 
-If you have a particular vendor that you would like BART to link against, simply define the =LINALG_VENDOR= CMake variable with one of the above mentioned names 
-(e.g. src_sh{cmake -DLINALG_VENDOR="ATLAS" ..}).
+If you have a particular vendor that you would like BART to link against, simply define the =LINALG_VENDOR= CMake variable with one of the above mentioned names . For example using:
+#+BEGIN_SRC sh
+cmake -DLINALG_VENDOR="ATLAS" [...]
+#+END_SRC
 
 ** Compiler requirements
 
@@ -110,7 +112,7 @@ BART generally requires a fairly recent compiler to be built. At the time of thi
 ** Main Build Targets
 *** Default
 
-By default, the main BART executable, as well as the BARTmain library are built when no specific target are required (e.g. when issuing src_sh{make} on UNIX systems). Individual components may be built by choosing one of the following targets:
+By default, the main BART executable, as well as the BARTmain library are built when no specific target are required (e.g. when issuing =make= on UNIX systems). Individual components may be built by choosing one of the following targets:
 - bart :: Main BART executable
 - bartmain :: BARTmain library with identical functionality as the main executable, but intended for embedding
 - bartsupport :: BART library of support functions
@@ -267,7 +269,7 @@ Some BART features are optional, either because they depend on libraries or feat
 
 - USE_CUDA                       :: Turn on/off support for CUDA. Detection of the location of the CUDA installation should work without modifications for standard installation prefixes. In the case where this automatic fails, you can set the =CUDA_TOOLKIT_ROOT_DIR= variable to the root directory of your CUDA installation (e.g. =/usr/local/cuda-9.2=). If =ON= a C++ compiler will be required.
 
-- USE_CUDA_NATIVE                :: This option is only shown if the =USE_CUDA= option is set. Turn on/off native CUDA support from CMake. Starting from CMake 3.8, support for CUDA as a separate language similar to C or C++ is possible. However, when integrating BART as a library in other projects it might be necessary to revert to the old behaviour of using the =FindCUDA= module (only enabled for CMake > 3.9 due to some issues with CMake).
+  - USE_CUDA_NATIVE                :: This option is only shown if the =USE_CUDA= option is set. Turn on/off native CUDA support from CMake. Starting from CMake 3.8, support for CUDA as a separate language similar to C or C++ is possible. However, when integrating BART as a library in other projects it might be necessary to revert to the old behaviour of using the =FindCUDA= module (only enabled for CMake > 3.9 due to some issues with CMake).
 
 - USE_OPENMP                     :: Support for OpenMP (=ON= by default), can be disabled by simply turning off this option.
   
