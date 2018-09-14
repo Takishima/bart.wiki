@@ -101,7 +101,7 @@ Upon running for the first time, CMake will attempt to automatically find a comp
 - LAPACKE :: C Interface to LAPACK (with cblas)
 
 If you have a particular vendor that you would like BART to link against, simply define the =LINALG_VENDOR= CMake variable with one of the above mentioned names 
-(e.g. src_sh[:exports code]{cmake -DLINALG_VENDOR="ATLAS" ..}).
+(e.g. src_sh{cmake -DLINALG_VENDOR="ATLAS" ..}).
 
 ** Compiler requirements
 
@@ -110,7 +110,7 @@ BART generally requires a fairly recent compiler to be built. At the time of thi
 ** Main Build Targets
 *** Default
 
-By default, the main BART executable, as well as the BARTmain library are built when no specific target are required (e.g. when issuing src_sh[:exports code]{make} on UNIX systems). Individual components may be built by choosing one of the following targets:
+By default, the main BART executable, as well as the BARTmain library are built when no specific target are required (e.g. when issuing src_sh{make} on UNIX systems). Individual components may be built by choosing one of the following targets:
 - bart :: Main BART executable
 - bartmain :: BARTmain library with identical functionality as the main executable, but intended for embedding
 - bartsupport :: BART library of support functions
