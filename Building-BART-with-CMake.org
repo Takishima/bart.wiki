@@ -147,45 +147,20 @@ To clean up the building directory, simply build the =clean= target (e.g. issuin
 
 Here is an exhaustive list of variables that may influence the building of BART:
 
-| Variable name          | Type       | Description                    |
-|------------------------+------------+--------------------------------|
-| CMAKE_PREFIX_PATH      | env./CMake | Define good defaults for       |
-|                        |            | searching for packages         |
-|                        |            |                                |
-| ATLAS_ROOT             | env./CMake | Preferred installation prefix  |
-| ATLAS_DIR              |            | for the ATLAS libraries        |
-|                        |            |                                |
-| CUDA_ROOT              | env./CMake | Preferred installation prefix  |
-| CUDA_TOOLKIT_ROOT_DIR  |            | for the CUDA toolkit and       |
-|                        |            | libraries                      |
-|                        |            |                                |
-| FFTW_ROOT              | env./CMake | Preferred installation prefix  |
-| FFTW_DIR               |            | for the FFTW libraries         |
-|                        |            |                                |
-| LAPACKE_ROOT           | env./CMake | Preferred installation prefix  |
-| LAPACKE_DIR            |            | for the LAPACKE libraries      |
-|                        |            |                                |
-| libFlame_ROOT          | env./CMake | Preferred installation prefix  |
-| libFlame_DIR           |            | for the AMD libFlame libraries |
-|                        |            |                                |
-| OpenBLAS_ROOT          | env./CMake | Preferred installation prefix  |
-| OpenBLAS_DIR           |            | for the OpenBLAS libraries     |
-|                        |            |                                |
-| Python_ROOT_DIR        | env./CMake | Define the root directory of a |
-|                        |            | Python installation.           |
-|                        |            |                                |
-| Python_USE_STATIC_LIBS | CMake only | If not defined, search for     |
-|                        |            | shared libraries and static    |
-|                        |            | libraries in that order.       |
-|                        |            | If set to TRUE, search *only*  |
-|                        |            | for static libraries.          |
-|                        |            | If set to FALSE, search *only* |
-|                        |            | for shared libraries.          |
-|                        |            |                                |
-| PYBART_NUMPY_ROOT      | env./CMake | Define directory containing    |
-| PYBART_NUMPY_DIR       |            | NumPy's arrayobject.h          |
+| Variable name                        | Type       | Description                                                                                                                                                                              |
+|--------------------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| CMAKE_PREFIX_PATH                    | env./CMake | Define good defaults for searching for packages                                                                                                                                          |
+| ATLAS_ROOT / ATLAS_DIR               | env./CMake | Preferred installation prefix for the ATLAS libraries                                                                                                                                    |
+| CUDA_ROOT / CUDA_TOOLKIT_ROOT_DIR    | env./CMake | Preferred installation prefix for the CUDA toolkit and libraries                                                                                                                         |
+| FFTW_ROOT / FFTW_DIR                 | env./CMake | Preferred installation prefix for the FFTW libraries                                                                                                                                     |
+| LAPACKE_ROOT / LAPACKE_DIR           | env./CMake | Preferred installation prefix for the LAPACKE libraries                                                                                                                                  |
+| libFlame_ROOT / libFlame_DIR         | env./CMake | Preferred installation prefix for the AMD libFlame libraries                                                                                                                             |
+| OpenBLAS_ROOT / OpenBLAS_DIR         | env./CMake | Preferred installation prefix for the OpenBLAS libraries                                                                                                                                 |
+| Python_ROOT_DIR                      | env./CMake | Define the root directory of a Python installation.                                                                                                                                      |
+| Python_USE_STATIC_LIBS               | CMake only | If not defined, search for shared libraries and static libraries in that order. If set to TRUE, search *only* for static libraries. If set to FALSE, search *only* for shared libraries. |
+| PYBART_NUMPY_ROOT / PYBART_NUMPY_DIR | env./CMake | Define directory containing NumPy's arrayobject.h                                                                                                                                        |
 
-These variables would typicaly be used either as environment variables:
+Most of these variables can be specified as environment variables:
 #+BEGIN_SRC sh
 OpenBLAS_ROOT=/home/user/my_openblas Python_ROOT_DIR=/opt/anaconda/ cmake ..
 #+END_SRC
