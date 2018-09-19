@@ -14,6 +14,8 @@
     -  [[#transfering-data-from-python-to-pybart][Transfering data from Python to pyBART]]
     -  [[#calling-bart-commands-with-pybart][Calling BART commands with pyBART]]
     -  [[#transferring-data-from-pybart-to-python][Transferring data from pyBART to Python]]
+    -  [[#setting-the-debugging-level][Setting the debugging level]]
+    -  [[#cleaning-up-pybart][Cleaning up pyBART]]
   -  [[#building-pybart][Building pyBART]]
     -  [[#build-requirements][Build requirements]]
     -  [[#simple-build][Simple build]]
@@ -33,6 +35,57 @@ The minimum requirements for the usage of =pyBART= are:
 - Python 2.7 or 3.x
 - NumPy >= 1.7
 
+The docstring of the =pyBART= module is:
+#+BEGIN_EXAMPLE
+pyBART
+======
+
+Provides easy access to BART's functionalities from within Python
+
+How to use the documentation
+----------------------------
+Documentation is available through docstrings provided with the
+code.
+
+Use the built-in ``help`` function to view a function's docstring::
+
+  >>> help(pyBART.bart)
+
+The docstring examples assume that `numpy` has been imported as `np`::
+
+  >>> import numpy as np
+
+Code snippets are indicated by three greater-than signs::
+
+  >>> x = 42
+  >>> x = x + 1
+
+Cleaning up in-memory data
+--------------------------
+After doing some processing using pyBART, some data may remain in
+'in-memory' CFL files and/or some memory may be mapped from
+locations on disk (from regular CFL files).
+In order to properly cleanup and free those memory locations, you
+need to call the cleanup_memory() function from pyBART::
+
+  >>> pyBART.cleanup_memory()
+
+Useful constants
+----------------
+
+Constants related to debug levels:
+  - DP_UNSET (-1)
+  - DP_ERROR
+  - DP_WARN
+  - DP_INFO
+  - DP_DEBUG1
+  - DP_DEBUG2
+  - DP_DEBUG3
+  - DP_DEBUG4
+  - DP_TRACE
+  - DP_ALL
+#+END_EXAMPLE
+
 ** Transfering data from Python to pyBART
 
 In order to make data from Python available to BART commands called via pyBART, you need to register the data as an /in-memory/ CFL file. Please be careful and ensure that the lifetime of the Python object outlives any usage that may be made of the data by pyBART as it will otherwise lead to undefined behaviour. This is done using the =pyBART.register_memory= function:
@@ -45,9 +98,10 @@ pyBART.register_memory("phantom_data", data)
 #+END_SRC
 Also note that no copy of data occurs during the above function call; only the pointer to the underlying data is stored by pyBART.
 
-The signature of the =pyBART.register_memory()= function is described below:
+The docstring of the =pyBART.register_memory()= function is described below:
 #+BEGIN_EXAMPLE
 pyBART.register_memory(name, data)
+--
 
 Register some NumPy data for later use with pyBART
 
@@ -57,10 +111,6 @@ name : str
     Name of in-memory CFL file
 data : numpy.ndarray (with dtype=numpy.complex64)
     Data to transfer to pyBART
-
-Returns
--------
-None
 
 Raises
 ------
@@ -75,8 +125,8 @@ RuntimeError
 
 Examples
 --------
->>> a = numpy.array([ [0,1,2], [3,4,5] ])
->>> pyBART.register_memory("test.mem", a.astype(numpy.complex64))
+>>> a = np.array([ [0,1,2], [3,4,5] ])
+>>> pyBART.register_memory('test.mem', a.astype(np.complex64))
 #+END_EXAMPLE
 
 ** Calling BART commands with pyBART
@@ -88,9 +138,10 @@ import pyBART
 pyBART.bart('phantom -x64 output')
 #+END_SRC
 
-The signature of the =bart()= function is described below:
+The docstring of the =bart()= function is described below:
 #+BEGIN_EXAMPLE
-pyBART.bart(command_line)
+pyBART.bart(command_line) -> string or int
+--
 
 Register some NumPy data for later use with pyBART
 
@@ -102,7 +153,7 @@ command_line : str
 Returns
 -------
 result : string or int
-    Output of command or return value of the BART main function
+    Output of the command or return value of the BART main function
     The list of functions outputting strings is listed below:
       - bitmask
       - estdelay
@@ -113,7 +164,9 @@ result : string or int
       - sdot
       - show
       - version
-      
+
+All other commands will result in an int being returned.
+
 Examples
 --------
 >>> pyBART.bart('phantom -x 64 output')
@@ -133,13 +186,14 @@ import pyBART
 
 output = pyBART.load_cfl('output')
 #+END_SRC
-This function will always return a /copy/ of the data in the form of a =numpy.ndarray=.
+This function will return a /copy/ of the data in the form of a =numpy.ndarray=. Whether an actual copy of the data is performed is dictated by NumPy's implementation. 
 
-The signature of the =pyBART.load_cfl()= function is as follows:
+The docstring of the =pyBART.load_cfl()= function is as follows:
 #+BEGIN_EXAMPLE
-pyBART.load_cfl(name)
+pyBART.load_cfl(name) -> numpy.ndarray
+--
 
-Load some CFL file and return a copy of the data.
+Load some CFL file and return the data as an NumPy.ndarray.
 
 Parameters
 ----------
@@ -164,30 +218,44 @@ RuntimeError
       
 Examples
 --------
->>> a = numpy.array([ [0,1,2], [3,4,5] ])
->>> pyBART.register_memory('test.mem', a.astype(numpy.complex64))
+>>> a = np.array([ [0,1,2], [3,4,5] ])
+>>> pyBART.register_memory('test.mem', a.astype(np.complex64))
 >>> b = pyBART.load_cfl('test.mem')
 #+END_EXAMPLE
 
-** Cleaning up pyBART
+** Setting the debugging level
 
-After you are finished calling BART commands using using pyBART, depending on your compilation settings, some data may have been allocated in memory. Calling =pyBART.unregister_all_memory()= will clears =pyBART='s internal memory database and any data associated with it, except memory that was registered using =pyBART.register_memory()= since those memory locations belong to Python objects external to =pyBART=.
+While it is possible to control the debugging level of BART using the =DEBUG_LEVEL= environment variable, pyBART provides two functions to manipulate the debugging level from within Python:
+- =get_debug_level()=
+- =set_debug_level()=
 
+For example, in order to increase the debugging level by one, one could do:
 #+BEGIN_SRC python
 import numpy as np
 import pyBART
 
-pyBART.phantom('-x64 output.mem')
-output = pyBART.load_cfl('output.mem')
-pyBART.unregister_all_memory()
-# output can still be used since it is a copy of the data
+level = pyBART.get_debug_level()
+pyBART.set_debug_level(level + 1)
 #+END_SRC
 
-This function has the following signature:
-#+BEGIN_EXAMPLE
-pyBART.unregister_all_memory()
+Note that the =set_debug_level()= function accepts not only integers, but also floating point numbers (provided that they are whole numbers), as well as strings that must be one of:
+- =DP_ERROR=
+- =DP_WARN=
+- =DP_INFO=
+- =DP_DEBUG1=
+- =DP_DEBUG2=
+- =DP_DEBUG3=
+- =DP_DEBUG4=
+- =DP_TRACE=
+- =DP_ALL=
+- =DP_UNSET= (resetting to BART's default value of -1)
 
-Cleanup pyBART's internal memory database
+The docstring of the =pyBART.get_debug_level()= function is as follows:
+#+BEGIN_EXAMPLE
+pyBART.get_debug_level() -> int
+--
+
+Returns the current debug level
 
 Parameters
 ----------
@@ -195,7 +263,94 @@ None
 
 Returns
 -------
+result : int
+    The value of result is one of:
+      - pyBART.DP_UNSET
+      - pyBART.DP_ERROR
+      - pyBART.DP_WARN
+      - pyBART.DP_INFO
+      - pyBART.DP_DEBUG1
+      - pyBART.DP_DEBUG2
+      - pyBART.DP_DEBUG3
+      - pyBART.DP_DEBUG4
+      - pyBART.DP_TRACE
+      - pyBART.DP_ALL
+
+Note
+----
+DP_UNSET is only returned if no value was previously set
+
+Examples
+--------
+>>> d = pyBART.get_debug_level()
+#+END_EXAMPLE
+
+The docstring of the =pyBART.set_debug_level()= function is as follows:
+#+BEGIN_EXAMPLE
+pyBART.set_debug_level(level)
+--
+
+Sets the current debug level
+
+Parameters
+----------
+level : int, str or pyBART constant
+    New value for the debug level
+
+Note
+----
+To reset the debug level, pass pyBART.DP_UNSET or -1 to this function
+
+List of available pyBART constants for the debug level:
+  - pyBART.DP_UNSET
+  - pyBART.DP_ERROR
+  - pyBART.DP_WARN
+  - pyBART.DP_INFO
+  - pyBART.DP_DEBUG1
+  - pyBART.DP_DEBUG2
+  - pyBART.DP_DEBUG3
+  - pyBART.DP_DEBUG4
+  - pyBART.DP_TRACE
+  - pyBART.DP_ALL
+
+Examples
+--------
+>>> pyBART.set_debug_level(2)
+>>> pyBART.set_debug_level(pyBART.DP_INFO)
+>>> pyBART.set_debug_level('DP_INFO')
+#+END_EXAMPLE
+
+** Cleaning up pyBART
+
+After you are finished calling BART commands using using pyBART, depending on your compilation settings, some data may have been allocated in memory. Calling =pyBART.cleanup_memory()= will clears =pyBART='s internal memory database and any data associated with it. Memory locations registered using =pyBART.register_memory()= are not deleted by this operation; only =pyBART='s internal references to those memory locations are cleared. Additionally, calling this function properly unmaps any memory from /on-disk/ CFL files.
+
+This function should only be called when all Python objects referring to CFL files (in-memory or not) are not used anymore.
+
+#+BEGIN_SRC python
+import numpy as np
+import pyBART
+
+pyBART.phantom('-x64 output.mem')
+output = pyBART.load_cfl('output.mem')
+pyBART.cleanup_memory()
+#+END_SRC
+
+This function has the following docstring:
+#+BEGIN_EXAMPLE
+pyBART.cleanup_memory()
+--
+
+Cleanup pyBART's internal memory database as well as close any 
+remaining mapped memory locations (from CFL files on disk).
+
+Parameters
+----------
 None
+
+Note
+----
+After calling this function, all Python object pointing to any CFL
+files (in-memory or not) will be invalidated!
 #+END_EXAMPLE
 
 * Building pyBART
