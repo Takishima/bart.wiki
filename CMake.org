@@ -10,11 +10,12 @@
   -  [[#table-of-content][Table of content]]
   -  [[#overview][Overview]]
   -  [[#quick-build-guide][Quick build guide]]
-    -  [[#blaslapack-libraries-available][BLAS/LAPACK libraries available]]
+    -  [[#blaslapack-available][BLAS/LAPACK available]]
     -  [[#blaslapack-not-available][BLAS/LAPACK not available]]
       -  [[#download-bart][Download BART]]
       -  [[#download-and-install-lapacke-locally][Download and install LAPACKE locally]]
-      -  [[#building-of-bart][Building of BART]]
+      -  [[#building-bart][Building BART]]
+    -  [[#build-pybart][Build pyBART]]
   -  [[#building-bart-with-cmake][Building BART with CMake]]
     -  [[#compiler-requirements][Compiler requirements]]
     -  [[#main-build-targets][Main Build Targets]]
@@ -74,7 +75,7 @@ make -j4
 make install
 #+END_SRC
 
-*** Building of BART
+*** Building BART
 
 Now simply run CMake with the following variables:
 - =LINALG_VENDOR=LAPACKE=
@@ -88,6 +89,15 @@ rm -rf *;
 CC=gcc CXX=g++ cmake -DCMAKE_Fortran_COMPILER=${FC} -DLINALG_VENDOR=LAPACKE -DLAPACKE_DIR=${ROOT_DIR}/lapack-install ..
 make -j8
 #+END_SRC
+
+** Build pyBART
+
+In order to build =pyBART= (BART's native Python module), simply add =-DBART_CREATE_PYTHON_MODULE=ON= to any of the above CMake command lines.
+
+e.g.
+#+BEGIN_EXAMPLE
+cmake .. -DBART_CREATE_PYTHON_MODULE=ON
+#+END_EXAMPLE
 
 * Building BART with CMake
 
@@ -162,11 +172,11 @@ Here is an exhaustive list of variables that may influence the building of BART:
 
 Most of these variables can be specified as environment variables:
 #+BEGIN_SRC sh
-OpenBLAS_ROOT=/home/user/my_openblas Python_ROOT_DIR=/opt/anaconda/ cmake ..
+OpenBLAS_ROOT=/home/user/my_openblas Python_ROOT_DIR=/home/user/miniconda3 cmake ..
 #+END_SRC
 or directly as CMake variables:
 #+BEGIN_SRC sh
-cmake .. -DOpenBLAS_ROOT=/home/user/my_openblas -DPython_ROOT_DIR=/opt/anaconda/ 
+cmake .. -DOpenBLAS_ROOT=/home/user/my_openblas -DPython_ROOT_DIR=/home/user/miniconda3
 #+END_SRC
 
 * CMake build options
