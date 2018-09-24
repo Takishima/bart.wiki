@@ -360,6 +360,7 @@ files (in-memory or not) will be invalidated!
  The minimum requirements for compiling and using =pyBART= are:
  - Python 2.7 or 3.x installation with developper headers and libraries
  - NumPy >= 1.7 (including its development headers which should be installed by default)
+ - pybind11 >= 2.0
 
  Note that CMake will always prefer Python 3 over Python 2 when looking for the executable and the development headers. If you want to force choosing one over the other, you might want to have a look at the =Python_ROOT_DIR= variable. This is described in more details in Section [[#non-standard-python-installation-locations][Non-standard Python installation locations]].
 
