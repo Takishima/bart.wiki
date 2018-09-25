@@ -324,7 +324,7 @@ Examples
 
 After you are finished calling BART commands using using pyBART, depending on your compilation settings, some data may have been allocated in memory. Calling =pyBART.cleanup_memory()= will clears =pyBART='s internal memory database and any data associated with it. Memory locations registered using =pyBART.register_memory()= are not deleted by this operation; only =pyBART='s internal references to those memory locations are cleared. Additionally, calling this function properly unmaps any memory from /on-disk/ CFL files.
 
-This function should only be called when all Python objects referring to CFL files (in-memory or not) are not used anymore.
+This function should only be called when *all* Python objects referring to CFL files (in-memory or not) are not used anymore. Failure to do so could result in segmentation faults, or worse in memory corruption.
 
 #+BEGIN_SRC python
 import numpy as np
