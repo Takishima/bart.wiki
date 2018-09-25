@@ -214,13 +214,15 @@ or by modifying their values in the CMake cache.
 
 Some BART features are optional, either because they depend on libraries or features not available everywhere. All of them are controlled by CMake options that can be turned either =ON= or =OFF= and unless specified otherwise are =OFF= by default.
 
-- BART_CREATE_PYTHON_MODULE      :: Turn on/off building of the =pyBART= Python module. Turning this option =ON= implies also enabling =BART_ENABLE_MEM_CFL= and =BART_FPIC=
+- BART_CREATE_PYTHON_MODULE      :: Turn on/off building of the =pyBART= Python module. Turning this option =ON= implies also enabling =BART_ENABLE_MEM_CFL= and =BART_FPIC=. See also =BART_PYTHON_FORCE_27=
 
 - BART_DISABLE_PNG               :: If =ON=, disables building of the =toimg= BART command
 
 - BART_ENABLE_MEM_CFL            :: Turn on/off supports for in-memory CFL files (if =ON= a C++ compiler will be required)
 
 - BART_FFTWTHREADS               :: Turn on/off support for threaded FFTW libraries
+
+- BART_PYTHON_FORCE_27           :: If =ON= force CMake to only consider Python 2.7.x when looking for Python installations
 
 - BART_FPIC                      :: Turn on/off compilation using position independent code for all targets
 

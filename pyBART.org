@@ -28,7 +28,6 @@
 The main purpose behind the development of =pyBART= is to facilitate the use of BART from Python by embedding BART into a single shared library that can be imported as any other Python module. In addition, transferring data from and to Python is facilitated through a dedicated API that supports complex NumPy arrays.
 
 * Using pyBART
-
 ** Use requirements
 
 The minimum requirements for the usage of =pyBART= are:
@@ -333,6 +332,7 @@ import pyBART
 pyBART.phantom('-x64 output.mem')
 output = pyBART.load_cfl('output.mem')
 pyBART.cleanup_memory()
+# output should *not* be used anymore (neither read or written to)!
 #+END_SRC
 
 This function has the following docstring:
@@ -362,7 +362,7 @@ files (in-memory or not) will be invalidated!
  - NumPy >= 1.7 (including its development headers which should be installed by default)
  - pybind11 >= 2.0
 
- Note that CMake will always prefer Python 3 over Python 2 when looking for the executable and the development headers. If you want to force choosing one over the other, you might want to have a look at the =Python_ROOT_DIR= variable. This is described in more details in Section [[#non-standard-python-installation-locations][Non-standard Python installation locations]].
+ Note that CMake will always prefer Python 3 over Python 2 when looking for the executable and the development headers. If you want to force choosing one over the other, you might want to have a look at the =Python_ROOT_DIR= and =BART_PYTHON_FORCE_27= variables. This is described in more details in Section [[#non-standard-python-installation-locations][Non-standard Python installation locations]].
 
 ** Simple build
 
